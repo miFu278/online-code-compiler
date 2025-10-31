@@ -1,0 +1,101 @@
+### API Test Requests for CodeCompiler
+### Sử dụng file này với REST Client extension trong VS Code
+
+@baseUrl = http://localhost:5001/api/CodeExecution
+
+### 1. Get Supported Languages
+GET {{baseUrl}}/languages
+Content-Type: application/json
+
+### 2. Execute Python Code - Simple
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Python",
+  "sourceCode": "print('Hello from Python!')\nfor i in range(5):\n    print(f'Number: {i}')"
+}
+
+### 3. Execute Python Code - With Calculations
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Python",
+  "sourceCode": "# Calculate sum\nnumbers = [1, 2, 3, 4, 5]\ntotal = sum(numbers)\nprint(f'Sum: {total}')\n\n# List comprehension\nsquares = [x**2 for x in range(10)]\nprint(f'Squares: {squares}')"
+}
+
+### 4. Execute Java Code
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Java",
+  "sourceCode": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from Java!\");\n        for (int i = 0; i < 5; i++) {\n            System.out.println(\"Number: \" + i);\n        }\n    }\n}"
+}
+
+### 5. Execute C# Code
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "CSharp",
+  "sourceCode": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(\"Hello from C#!\");\n        for (int i = 0; i < 5; i++)\n        {\n            Console.WriteLine($\"Number: {i}\");\n        }\n    }\n}"
+}
+
+### 6. Execute JavaScript Code
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "JavaScript",
+  "sourceCode": "console.log('Hello from JavaScript!');\nfor (let i = 0; i < 5; i++) {\n    console.log(`Number: ${i}`);\n}\n\nconst numbers = [1, 2, 3, 4, 5];\nconst sum = numbers.reduce((a, b) => a + b, 0);\nconsole.log(`Sum: ${sum}`);"
+}
+
+### 7. Execute Python - Fibonacci (Complex)
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Python",
+  "sourceCode": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\nprint('Fibonacci sequence:')\nfor i in range(10):\n    print(f'F({i}) = {fibonacci(i)}')"
+}
+
+### 8. Execute Python - Error Case
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Python",
+  "sourceCode": "print('This will cause an error')\nundefined_variable\nprint('This line will not execute')"
+}
+
+### 9. Execute Java - ArrayList Example
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Java",
+  "sourceCode": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> numbers = new ArrayList<>();\n        for (int i = 1; i <= 10; i++) {\n            numbers.add(i * i);\n        }\n        System.out.println(\"Squares: \" + numbers);\n        int sum = numbers.stream().mapToInt(Integer::intValue).sum();\n        System.out.println(\"Sum: \" + sum);\n    }\n}"
+}
+
+### 10. Get Execution Status (Replace {executionId} with actual ID from execute response)
+GET {{baseUrl}}/status/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+
+### 11. Invalid Request - Empty Source Code
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "language": "Python",
+  "sourceCode": ""
+}
+
+### 12. Invalid Request - Missing Language
+POST {{baseUrl}}/execute
+Content-Type: application/json
+
+{
+  "sourceCode": "print('Hello')"
+}

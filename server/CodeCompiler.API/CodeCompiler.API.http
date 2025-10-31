@@ -1,0 +1,6 @@
+@CodeCompiler.API_HostAddress = http://localhost:5039
+
+GET {{CodeCompiler.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

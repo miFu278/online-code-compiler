@@ -1,0 +1,45 @@
+{
+  "apiBaseUrl": "http://localhost:5001/api",
+  "endpoints": {
+    "execute": "/CodeExecution/execute",
+    "status": "/CodeExecution/status/{executionId}",
+    "languages": "/CodeExecution/languages"
+  },
+  "sampleRequests": {
+    "python": {
+      "language": "Python",
+      "sourceCode": "print('Hello from Python!')\nfor i in range(5):\n    print(f'Number: {i}')"
+    },
+    "pythonWithInput": {
+      "language": "Python",
+      "sourceCode": "name = input('Enter your name: ')\nprint(f'Hello, {name}!')\n\n# Calculate sum\nnumbers = [1, 2, 3, 4, 5]\ntotal = sum(numbers)\nprint(f'Sum of {numbers} = {total}')"
+    },
+    "java": {
+      "language": "Java",
+      "sourceCode": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from Java!\");\n        for (int i = 0; i < 5; i++) {\n            System.out.println(\"Number: \" + i);\n        }\n    }\n}"
+    },
+    "csharp": {
+      "language": "CSharp",
+      "sourceCode": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(\"Hello from C#!\");\n        for (int i = 0; i < 5; i++)\n        {\n            Console.WriteLine($\"Number: {i}\");\n        }\n    }\n}"
+    },
+    "javascript": {
+      "language": "JavaScript",
+      "sourceCode": "console.log('Hello from JavaScript!');\nfor (let i = 0; i < 5; i++) {\n    console.log(`Number: ${i}`);\n}\n\n// Array operations\nconst numbers = [1, 2, 3, 4, 5];\nconst sum = numbers.reduce((a, b) => a + b, 0);\nconsole.log(`Sum: ${sum}`);"
+    },
+    "pythonError": {
+      "language": "Python",
+      "sourceCode": "print('This will cause an error')\nundefined_variable\nprint('This line will not execute')"
+    },
+    "pythonComplex": {
+      "language": "Python",
+      "sourceCode": "# Fibonacci sequence\ndef fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\nprint('Fibonacci sequence:')\nfor i in range(10):\n    print(f'F({i}) = {fibonacci(i)}')\n\n# List comprehension\nsquares = [x**2 for x in range(10)]\nprint(f'\\nSquares: {squares}')"
+    },
+    "javaComplex": {
+      "language": "Java",
+      "sourceCode": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        // ArrayList example\n        List<Integer> numbers = new ArrayList<>();\n        for (int i = 1; i <= 10; i++) {\n            numbers.add(i * i);\n        }\n        \n        System.out.println(\"Squares: \" + numbers);\n        \n        // Sum calculation\n        int sum = numbers.stream().mapToInt(Integer::intValue).sum();\n        System.out.println(\"Sum: \" + sum);\n    }\n}"
+    }
+  },
+  "curlExamples": {
+    "executePython": "curl -X POST http://localhost:5001/api/CodeExecution/execute -H \"Content-Type: application/json\" -d \"{\\\"language\\\":\\\"Python\\\",\\\"sourceCode\\\":\\\"print('Hello World!')\\\\nprint('Testing API')\\\"}\""
+  }
+}
